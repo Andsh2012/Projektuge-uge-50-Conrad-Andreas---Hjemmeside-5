@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="da">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fitz4u – find din stil</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F4F5F9; --ink:#1B1B2F; --muted:#5C5F73; --blue:#2D2DFF; --pink:#FFC6D3; --card:#FFFFFF; --line:#DADCE8;
+  --display:'Bricolage Grotesque','Helvetica Neue',Arial,sans-serif; --body:'DM Sans',system-ui,Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.55}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+
+/* nav */
+header{position:sticky;top:0;z-index:10;background:rgba(244,245,249,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav{max-width:1100px;margin:auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+.logo{font-family:var(--display);font-weight:800;font-size:1.4rem;text-decoration:none;letter-spacing:-.02em}
+.logo span{color:var(--blue)}
+.links{display:flex;gap:4px;flex-wrap:wrap}
+.links a{text-decoration:none;padding:6px 12px;border-radius:99px;font-size:.92rem;font-weight:500}
+.links a:hover{background:var(--ink);color:#fff}
+.cart{background:var(--blue);color:#fff;border:0;border-radius:99px;padding:8px 14px;font:700 .9rem var(--body);cursor:pointer}
+
+/* hero */
+.hero{max-width:1100px;margin:auto;padding:56px 20px 40px;display:grid;grid-template-columns:1.2fr 1fr;gap:32px;align-items:center}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.6rem,7vw,5.2rem);line-height:.98;letter-spacing:-.035em}
+.hero h1 em{font-style:normal;background:var(--pink);padding:0 .12em;border-radius:.15em}
+.hero p{margin:20px 0 28px;max-width:46ch;color:var(--muted);font-size:1.1rem}
+.btn{display:inline-block;background:var(--ink);color:#fff;text-decoration:none;border:0;border-radius:99px;padding:13px 24px;font:700 1rem var(--body);cursor:pointer}
+.btn:hover{background:var(--blue)}
+.btn.alt{background:transparent;color:var(--ink);border:2px solid var(--ink);margin-left:8px}
+.btn.alt:hover{background:var(--ink);color:#fff}
+.collage{position:relative;height:380px}
+.tile{position:absolute;border-radius:24px;display:grid;place-items:center;font-size:4.5rem;box-shadow:0 14px 30px rgba(27,27,47,.14)}
+.t1{width:55%;height:62%;left:0;top:0;background:var(--blue);transform:rotate(-5deg)}
+.t2{width:48%;height:48%;right:0;top:8%;background:var(--pink);transform:rotate(4deg)}
+.t3{width:52%;height:44%;left:22%;bottom:0;background:#fff;transform:rotate(-2deg)}
+
+/* sections */
+section{max-width:1100px;margin:auto;padding:56px 20px}
+h2{font-family:var(--display);font-weight:800;font-size:clamp(1.8rem,4vw,2.6rem);letter-spacing:-.025em;line-height:1.05}
+.sub{color:var(--muted);margin:8px 0 24px;max-width:60ch}
+.band{background:var(--ink);color:#fff;max-width:none;padding:0}
+.band>div{max-width:1100px;margin:auto;padding:56px 20px}
+.band .sub{color:#B9BBD0}
+
+/* scan */
+.scan{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.drop{border:2px dashed #6E70A0;border-radius:22px;min-height:280px;display:grid;place-items:center;text-align:center;padding:20px;cursor:pointer;overflow:hidden}
+.drop:hover,.drop.over{border-color:var(--pink);background:rgba(255,255,255,.05)}
+.drop img{max-width:100%;max-height:300px;border-radius:14px}
+.drop b{font-size:1.1rem}
+.result{background:#fff;color:var(--ink);border-radius:22px;padding:22px;min-height:280px}
+.result h3{font-family:var(--display);margin-bottom:10px}
+.found{list-style:none;padding:0;display:grid;gap:8px;margin:12px 0}
+.found li{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--bg);border-radius:12px;padding:9px 12px}
+.found button{border:0;background:var(--blue);color:#fff;border-radius:99px;padding:5px 12px;font:700 .8rem var(--body);cursor:pointer}
+.note{font-size:.82rem;color:var(--muted);margin-top:10px}
+
+/* controls */
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:22px}
+select{font:500 1rem var(--body);padding:10px 14px;border-radius:12px;border:2px solid var(--ink);background:#fff;color:var(--ink)}
+.chip{border:2px solid var(--line);background:#fff;border-radius:99px;padding:8px 16px;font:500 .95rem var(--body);cursor:pointer;color:var(--ink)}
+.chip:hover{border-color:var(--ink)}
+.chip[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* product grid */
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:18px}
+.card{background:var(--card);border-radius:20px;overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.pic{height:150px;display:grid;place-items:center;font-size:3.6rem;position:relative}
+.tag{position:absolute;top:10px;left:10px;background:var(--ink);color:#fff;font-size:.72rem;font-weight:700;padding:3px 9px;border-radius:99px}
+.info{padding:14px;display:flex;flex-direction:column;gap:2px;flex:1}
+.info small{color:var(--muted)}
+.info .row{display:flex;justify-content:space-between;align-items:center;margin-top:auto;padding-top:10px}
+.info .row button{border:2px solid var(--ink);background:transparent;border-radius:99px;padding:5px 14px;font:700 .85rem var(--body);cursor:pointer}
+.info .row button:hover{background:var(--ink);color:#fff}
+.empty{color:var(--muted);padding:20px 0}
+
+/* outfits */
+.outfit{background:#fff;border:1px solid var(--line);border-radius:22px;padding:20px;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;margin-bottom:14px}
+.parts{display:flex;gap:8px}
+.parts span{width:64px;height:64px;border-radius:16px;display:grid;place-items:center;font-size:1.9rem}
+.outfit h3{font-family:var(--display)}
+.outfit p{color:var(--muted);font-size:.93rem}
+
+.link{background:none;border:0;font:700 .95rem var(--body);color:var(--ink);text-decoration:underline;cursor:pointer;margin-top:10px}
+.view{max-width:760px;margin:auto;padding:32px 20px 60px;min-height:60vh}
+.back{background:none;border:2px solid var(--ink);border-radius:99px;padding:8px 18px;font:700 .95rem var(--body);cursor:pointer;margin-bottom:22px;color:var(--ink)}
+.back:hover{background:var(--ink);color:#fff}
+.line{display:grid;grid-template-columns:auto 1fr auto auto;gap:14px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:18px;padding:12px;margin-bottom:10px}
+.mini{width:52px;height:52px;border-radius:14px;display:grid;place-items:center;font-size:1.6rem}
+.qty{display:flex;align-items:center;gap:8px}
+.qty button{width:30px;height:30px;border-radius:50%;border:2px solid var(--ink);background:#fff;font:700 1rem var(--body);cursor:pointer;color:var(--ink)}
+#sum{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px;margin-top:16px;display:grid;gap:8px}
+#sum:empty{display:none}
+#shipBox{margin-top:16px}
+#sum>div{display:flex;justify-content:space-between}
+.tot{font:800 1.3rem var(--display);border-top:1px solid var(--line);padding-top:10px}
+footer{text-align:center;padding:36px 20px;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:99px;transition:transform .3s;z-index:20}
+#toast.show{transform:translateX(-50%) translateY(0)}
+
+@media(max-width:800px){
+  .hero,.scan{grid-template-columns:1fr}
+  .collage{height:280px}
+  .links{display:none}
+  .outfit{grid-template-columns:1fr}
+}
+</style>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Work+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#1A1A1A;--muted:#666;--blue:#D7263D;--pink:#F3E3E0;--card:#fff;--line:#1A1A1A;--display:'Playfair Display',Georgia,serif;--body:'Work Sans',system-ui,sans-serif}
+*{border-radius:0!important}
+header{background:rgba(255,255,255,.96);border-bottom:2px solid var(--ink)}
+.hero{grid-template-columns:1fr;padding-top:40px}
+.hero h1{font-size:clamp(3rem,12vw,8rem);font-weight:900;letter-spacing:-.02em}
+.collage{height:190px}
+.tile{transform:none;box-shadow:none;top:0;bottom:auto;height:100%;width:32%}
+.t1{left:0}.t2{left:34%;right:auto}.t3{left:68%}
+.grid{gap:0;border-top:1px solid var(--ink);border-left:1px solid var(--ink)}
+.card{border:0;border-right:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.outfit,.result,.line,#sum,select,.chip{border-color:var(--ink)}
+</style>
+</head>
+<body>
+
+<header>
+  <nav aria-label="Hovedmenu">
+    <a class="logo" href="#main">Fitz<span>4u</span></a>
+    <div class="links">
+      <a href="#scan">Scan outfit</a>
+      <a href="#dig">Til dig</a>
+      <a href="#outfits">Outfits</a>
+      <a href="#trend">Trendy</a>
+      <a href="#stil">Stilarter</a>
+    </div>
+    <button class="cart" id="cartBtn" aria-label="Kurv">🛍 Kurv (<span id="cartN">0</span>)</button>
+  </nav>
+</header>
+
+<main id="main">
+  <div class="hero">
+    <div>
+      <h1>Find din stil. <em>Køb</em> den.</h1>
+      <p>Upload et billede af et outfit, og få hjælp til at finde tøj, sko og accessories. Få forslag, der passer til dig, og se hvad der er på mode lige nu.</p>
+      <a class="btn" href="#scan">Prøv outfit-scanneren</a>
+      <a class="btn alt" href="#stil">Se stilarter</a>
+    </div>
+    <div class="collage" aria-hidden="true">
+      <div class="tile t1">🧥</div>
+      <div class="tile t2">👟</div>
+      <div class="tile t3">🕶️ 👜</div>
+    </div>
+  </div>
+
+  <div class="band" id="scan">
+    <div>
+      <h2>Scan et outfit</h2>
+      <p class="sub">Upload et billede af dig selv eller dit tøj. Siden finder det, der er på billedet, og laver outfits ud fra det.</p>
+      <div class="scan">
+        <label class="drop" id="drop" for="file">
+          <input type="file" id="file" accept="image/*" hidden>
+          <span id="dropText"><b>Tryk her for at vælge et billede</b><br><small>eller træk det herind</small></span>
+        </label>
+        <div class="result" id="result">
+          <h3>Dit resultat</h3>
+          <p class="empty">Upload et billede for at se, hvad vi finder.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <section id="dig">
+    <h2>Valgt til dig</h2>
+    <p class="sub">Forslag ud fra det, du tidligere har købt eller lagt i kurven. Jo mere du shopper, jo bedre bliver de.</p>
+    <div class="grid" id="forYou"></div>
+  </section>
+
+  <section id="outfits" style="padding-top:0">
+    <h2>Outfits i dit tema</h2>
+    <p class="sub">Vælg et tema og få et komplet outfit.</p>
+    <div class="bar" id="themes" role="group" aria-label="Vælg tema"></div>
+    <div id="outfitList"></div>
+  </section>
+
+  <div class="band" id="trend">
+    <div>
+      <h2>Trendy lige nu</h2>
+      <p class="sub">Det køber andre i din stil i denne uge. Vælg stil for at se, hvad der er varmt.</p>
+      <div class="bar"><select id="trendStyle" aria-label="Vælg stil for trends"></select></div>
+      <div class="grid" id="trendGrid"></div>
+    </div>
+  </div>
+
+  <section id="stil">
+    <h2>Udforsk stilarter</h2>
+    <p class="sub">Vælg en genre i menuen, og filtrer på tøj, sko eller accessories.</p>
+    <div class="bar">
+      <label for="styleSel" style="font-weight:700">Stil:</label>
+      <select id="styleSel"></select>
+      <span id="cats" role="group" aria-label="Kategori" style="display:flex;gap:8px;flex-wrap:wrap"></span>
+    </div>
+    <div class="grid" id="styleGrid"></div>
+  </section>
+</main>
+
+<footer id="foot">Fitz4u er et skoleprojekt. Produkter og priser er eksempler.<br><button class="link" id="aboutBtn" type="button">Om os</button></footer>
+<div class="view" id="cartView" hidden><button class="back" type="button" data-back>← Tilbage</button><h2>Din kurv</h2><div id="cartItems" style="margin-top:18px"></div>
+<div id="shipBox" hidden><label for="dest"><b>Leveres til:</b></label> <select id="dest"></select><p id="shipInfo" class="note"></p></div><div id="sum"></div></div>
+<div class="view" id="aboutView" hidden><button class="back" type="button" data-back>← Tilbage</button></div>
+<div id="toast" role="status"></div>
+
+<script>
+const STYLES=["Business","Casual","Hipster","Streetwear","Sporty","Boheme"];
+const CATS=["Alle","Tøj","Overtøj","Sko","Accessories","Tasker"];
+const R=a=>a[Math.floor(Math.random()*a.length)];
+// navn, kategori, stil, pris, emoji, baggrundsfarve
+const P=[
+["Hvid skjorte","Tøj","Business",399,"👔","#F1F1F1"],["Habitbukser","Tøj","Business",599,"👖","#D9DCF2"],["Merino-polo","Tøj","Business",379,"👕","#E6EAF7"],
+["Skræddersyet blazer","Overtøj","Business",899,"🧥","#D9DCF2"],["Læderskoen Oxford","Sko","Business",749,"👞","#E8D8CF"],["Klassisk armbåndsur","Accessories","Business",249,"⌚","#D3D6E6"],
+["Silkeslips","Accessories","Business",149,"🎀","#CFD4F0"],["Laptoptaske","Tasker","Business",899,"💼","#E8D8CF"],
+["Basic t-shirt","Tøj","Casual",149,"👕","#FFE3EA"],["Blå jeans","Tøj","Casual",449,"👖","#CFE0FF"],["Let sweatshirt","Tøj","Casual",399,"👚","#F5E1E8"],
+["Denimjakke","Overtøj","Casual",699,"🧥","#CFE0FF"],["Hvide sneakers","Sko","Casual",599,"👟","#EFEFEF"],["Kasket","Accessories","Casual",179,"🧢","#FFD9C7"],
+["Solbriller","Accessories","Casual",199,"🕶️","#FFE9C7"],["Rygsæk","Tasker","Casual",349,"🎒","#FFD9C7"],
+["Strikket trøje","Tøj","Hipster",529,"🧶","#E3D7F5"],["Flannelskjorte","Tøj","Hipster",429,"👔","#F0D5CF"],["Corduroybukser","Tøj","Hipster",499,"👖","#EBD9C8"],
+["Retro bomberjakke","Overtøj","Hipster",899,"🧥","#DDEFE3"],["Retro støvler","Sko","Hipster",799,"🥾","#EBD9C8"],["Runde briller","Accessories","Hipster",349,"👓","#DDEFE3"],
+["Uldtørklæde","Accessories","Hipster",199,"🧣","#F5EBC8"],["Lærred-tote","Tasker","Hipster",129,"👜","#F5EBC8"],
+["Oversized hoodie","Tøj","Streetwear",549,"🧥","#C9CBE8"],["Cargobukser","Tøj","Streetwear",499,"👖","#D5E3C9"],["Grafisk t-shirt","Tøj","Streetwear",299,"👕","#D3D6E6"],
+["Pufferjakke","Overtøj","Streetwear",1199,"🧥","#C9CBE8"],["Høje sneakers","Sko","Streetwear",999,"👟","#FFC6D3"],["Bucket hat","Accessories","Streetwear",229,"👒","#D5E3C9"],
+["Kædehalskæde","Accessories","Streetwear",199,"📿","#E0E0F5"],["Bæltetaske","Tasker","Streetwear",229,"🎒","#D3D6E6"],
+["Løbeshorts","Tøj","Sporty",199,"🩳","#CFF0F5"],["Træningstights","Tøj","Sporty",349,"👖","#CFF0F5"],["Teknisk t-shirt","Tøj","Sporty",249,"👕","#D8F0D0"],
+["Træningsjakke","Overtøj","Sporty",449,"🧥","#FFE0B8"],["Løbesko","Sko","Sporty",849,"👟","#D8F0D0"],["Sportsur","Accessories","Sporty",699,"⌚","#E0E0F5"],
+["Sportsstrømper","Accessories","Sporty",99,"🧦","#FFE0B8"],["Gymtaske","Tasker","Sporty",399,"👝","#CFF0F5"],
+["Flagrende kjole","Tøj","Boheme",599,"👗","#F8D8E4"],["Hørbukser","Tøj","Boheme",449,"👖","#F2E3C7"],["Blomstret bluse","Tøj","Boheme",399,"👚","#F8D8E4"],
+["Strikcardigan","Overtøj","Boheme",649,"🧥","#E7DDC9"],["Sandaler","Sko","Boheme",349,"🩴","#F2E3C7"],["Bredskygget hat","Accessories","Boheme",259,"👒","#E7DDC9"],
+["Perlehalskæde","Accessories","Boheme",189,"📿","#DCEBF5"],["Fletttaske","Tasker","Boheme",449,"👜","#F2E3C7"]
+].map(([n,c,s,p,e,b])=>({n,c,s,p,e,b}));
+const OUTFITS={
+ "Date night":["Skræddersyet blazer","Hvid skjorte","Læderskoen Oxford"],
+ "Weekend":["Oversized hoodie","Blå jeans","Hvide sneakers"],
+ "Kontor":["Hvid skjorte","Habitbukser","Læderskoen Oxford","Laptoptaske"],
+ "Festival":["Flagrende kjole","Bredskygget hat","Sandaler"],
+ "Træning":["Løbeshorts","Træningsjakke","Løbesko"],
+ "Efterår":["Retro bomberjakke","Strikket trøje","Retro støvler"],
+ "Street":["Pufferjakke","Cargobukser","Høje sneakers","Bæltetaske"]
+};
+const $=id=>document.getElementById(id), bud=p=>({...p,n:p.n+" (budget)",p:Math.max(49,Math.round(p.p*.75/10)*10-1)}),
+ find=n=>n.endsWith(" (budget)")?bud(P.find(p=>p.n===n.slice(0,-9))):P.find(p=>p.n===n);
+const FREE=1000, SHIP=29, PERKM=0.25; // gratis fragt over 1000 kr., ellers 29 kr. + 0,25 kr. pr. km fra Aarhus
+// ca. kørselsafstand fra Aarhus i km
+const CITIES={"Aarhus":{km:0},"Skanderborg":{km:25},"Randers":{km:40},"Silkeborg":{km:45},"Horsens":{km:50},"Viborg":{km:70},"Vejle":{km:75},"Herning":{km:85},"Kolding":{km:105},"Aalborg":{km:115},"Esbjerg":{km:150},"Odense":{km:160},"Sønderborg":{km:170},"Roskilde":{km:290},"København":{km:310},"Afhentning i Aarhus (gratis)":{km:0,pick:true}};
+let dest="Aarhus";
+let cart={}, viewed=[];
+const qty=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+
+function toast(t){const e=$("toast");e.textContent=t;e.classList.add("show");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("show"),2200)}
+function show(v){["main","cartView","aboutView"].forEach(i=>$(i).hidden=i!==v);$("foot").hidden=v!=="main";if(v!=="main")scrollTo(0,0)}
+
+/* Kurv */
+function addCart(n){const p=find(n);if(!p)return;cart[n]=(cart[n]||0)+1;viewed.push(p.s);renderCart();renderForYou();toast(n+" er lagt i kurven")}
+function renderCart(){
+  $("cartN").textContent=qty();
+  const items=Object.keys(cart).map(n=>({p:find(n),q:cart[n]}));
+  if(!items.length){$("cartItems").innerHTML='<p class="empty">Din kurv er tom. Find noget, du kan lide!</p>';$("sum").innerHTML="";$("shipBox").hidden=true;return}
+  $("cartItems").innerHTML=items.map(({p,q})=>`<div class="line"><span class="mini" style="background:${p.b}">${p.e}</span><div><b>${p.n}</b><br><small>${p.p} kr.</small></div>
+   <div class="qty"><button type="button" data-n="${p.n}" data-d="-1" aria-label="Fjern en">−</button><span>${q}</span><button type="button" data-n="${p.n}" data-d="1" aria-label="Tilføj en">+</button></div><b>${p.p*q} kr.</b></div>`).join("");
+  const c=CITIES[dest], sub=items.reduce((a,{p,q})=>a+p.p*q,0), base=c.pick?0:SHIP+Math.round(c.km*PERKM), ship=sub>=FREE?0:base;
+  $("shipBox").hidden=false;
+  $("shipInfo").textContent=c.pick?"Du henter selv din ordre i Aarhus.":"Fra Aarhus til "+dest+": ca. "+c.km+" km. Leveres på "+(c.km<100?"1":c.km<250?"1-2":"2-3")+" hverdage.";
+  $("sum").innerHTML=`<div><span>Varer</span><span>${sub} kr.</span></div><div><span>${c.pick?"Fragt (afhentning)":"Fragt til "+dest}</span><span>${ship?ship+" kr.":"Gratis"}</span></div>
+   <p class="note">${c.pick?"Afhentning i Aarhus er gratis.":ship?"Fragt: "+SHIP+" kr. + 0,25 kr. pr. km. Køb for "+(FREE-sub)+" kr. mere, og få gratis fragt.":"Du får gratis fragt! 🎉"}</p>
+   <div class="tot"><span>I alt</span><span>${sub+ship} kr.</span></div><button class="btn" type="button" id="pay">Gå til betaling</button>`;
+  $("pay").onclick=()=>toast("Betaling er ikke med i prototypen");
+}
+$("cartItems").onclick=e=>{const b=e.target.closest("button[data-n]");if(!b)return;const n=b.dataset.n;cart[n]+=+b.dataset.d;if(cart[n]<=0)delete cart[n];renderCart()};
+$("cartBtn").onclick=()=>{renderCart();show("cartView")};
+$("aboutBtn").onclick=()=>show("aboutView");
+document.querySelectorAll("[data-back]").forEach(b=>b.onclick=()=>show("main"));
+document.querySelectorAll(".links a,.logo").forEach(a=>a.addEventListener("click",()=>show("main")));
+
+/* Produkter */
+function card(p,tag){
+  const d=document.createElement("article"); d.className="card";
+  d.innerHTML=`<div class="pic" style="background:${p.b}">${tag?`<span class="tag">${tag}</span>`:""}<span aria-hidden="true">${p.e}</span></div>
+  <div class="info"><b>${p.n}</b><small>${p.s} · ${p.c}</small><div class="row"><span>${p.p} kr.</span><button type="button">Køb</button></div></div>`;
+  d.querySelector("button").onclick=()=>addCart(p.n);
+  return d;
+}
+function fill(el,list,tagFn){el.innerHTML="";if(!list.length){el.innerHTML='<p class="empty">Ingen varer fundet.</p>';return}list.forEach((p,i)=>el.appendChild(card(p,tagFn?tagFn(i):"")))}
+
+function renderForYou(){
+  let list;
+  if(viewed.length){
+    const top=[...viewed].sort((a,b)=>viewed.filter(v=>v===b).length-viewed.filter(v=>v===a).length)[0];
+    list=P.filter(p=>p.s===top&&!cart[p.n]).slice(0,4);
+    $("dig").querySelector(".sub").textContent="Du har shoppet meget "+top+", så her er mere i den stil.";
+  } else list=["Blå jeans","Strikket trøje","Høje sneakers","Flagrende kjole"].map(find);
+  fill($("forYou"),list,()=>viewed.length?"Matcher dig":"Populær");
+}
+
+/* Outfits */
+function outfitHTML(title,items){
+  return `<div class="outfit"><div class="parts">${items.map(p=>`<span style="background:${p.b}" title="${p.n}">${p.e}</span>`).join("")}</div>
+  <div><h3>${title}</h3><p>${items.map(p=>p.n).join(" + ")}</p><p><b>${items.reduce((a,p)=>a+p.p,0)} kr.</b></p><br>
+  <button class="btn" type="button" data-buy="${items.map(p=>p.n).join("|")}">Læg hele outfittet i kurven</button></div></div>`;
+}
+$("outfitList").onclick=e=>{const b=e.target.closest("[data-buy]");if(b)b.dataset.buy.split("|").forEach(addCart)};
+function renderOutfit(t){
+  [...$("themes").children].forEach(c=>c.setAttribute("aria-pressed",c.textContent===t));
+  $("outfitList").innerHTML=outfitHTML(t,OUTFITS[t].map(find));
+}
+Object.keys(OUTFITS).forEach(t=>{const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=t;b.onclick=()=>renderOutfit(t);$("themes").appendChild(b)});
+
+/* Tilfældige kombinationer til scanneren (altid et nyt look) */
+let last="";
+function combo(){
+  let it,k,n=0;
+  do{
+    const s=R(STYLES);
+    it=[["Tøj"],["Overtøj"],["Sko"],["Accessories","Tasker"]].map(cs=>R(P.filter(p=>cs.includes(p.c)&&p.s===(Math.random()<.25?R(STYLES):s))));
+    k=it.map(p=>p.n).join();n++;
+  }while(k===last&&n<20);
+  last=k;
+  return {it,t:new Set(it.map(p=>p.s)).size===1?it[0].s+"-look":"Mix-look"};
+}
+
+/* Trends */
+function renderTrend(){fill($("trendGrid"),P.filter(p=>p.s===$("trendStyle").value).sort((a,b)=>b.p-a.p).slice(0,4),i=>"🔥 "+(92-i*11)+" solgt")}
+
+/* Stilarter */
+let cat="Alle";
+function renderStyle(){fill($("styleGrid"),P.filter(p=>p.s===$("styleSel").value&&(cat==="Alle"||p.c===cat)))}
+STYLES.forEach(s=>["trendStyle","styleSel"].forEach(id=>{const o=document.createElement("option");o.textContent=s;$(id).appendChild(o)}));
+CATS.forEach(c=>{
+  const b=document.createElement("button");b.className="chip";b.type="button";b.textContent=c;b.setAttribute("aria-pressed",c===cat);
+  b.onclick=()=>{cat=c;[...$("cats").children].forEach(x=>x.setAttribute("aria-pressed",x.textContent===c));renderStyle()};
+  $("cats").appendChild(b);
+});
+$("trendStyle").onchange=renderTrend; $("styleSel").onchange=renderStyle;
+
+/* Scan (demo: finder ikke rigtigt tøj endnu) */
+let imgUrl="";
+let cur=null, mode="real";
+function scanResult(){cur=combo();paint()}
+function paint(){
+  const real=cur.it.reduce((a,p)=>a+p.p,0), items=mode==="budget"?cur.it.map(bud):cur.it, tot=items.reduce((a,p)=>a+p.p,0);
+  $("result").innerHTML=`<h3>Vi fandt ${items.length} ting (${cur.t})</h3>
+   <div class="bar" style="margin-bottom:6px"><button class="chip" type="button" data-m="real" aria-pressed="${mode==="real"}">Realistisk</button><button class="chip" type="button" data-m="budget" aria-pressed="${mode==="budget"}">Budget</button></div>
+   <p class="note" style="margin:0 0 8px">${mode==="real"?"Præcis det, vi fandt på billedet.":"Ligner det, du scannede, men koster ca. 25 % mindre."}</p>
+   <ul class="found">${items.map(p=>`<li><span>${p.e} ${p.n}<br><small>${p.p} kr.</small></span><button type="button" data-n="${p.n}">Køb</button></li>`).join("")}</ul>
+   <p><b>I alt ${tot} kr.</b>${mode==="budget"?" (du sparer "+(real-tot)+" kr.)":""}</p><br>
+   <button class="btn" type="button" id="addAll">Put sæt i kurven</button> <button class="btn alt" type="button" id="mk" style="margin-left:0">Lav outfits ud fra billedet</button> <br><br><button class="btn alt" type="button" id="again" style="margin-left:0">Scan igen</button>
+   <p class="note">Demo: resultaterne er eksempler. Rigtig billedgenkendelse kræver en AI-tjeneste.</p>`;
+  $("result").querySelectorAll("[data-n]").forEach(b=>b.onclick=()=>addCart(b.dataset.n));
+  $("result").querySelectorAll("[data-m]").forEach(b=>b.onclick=()=>{mode=b.dataset.m;paint()});
+  $("again").onclick=scanResult;
+  $("addAll").onclick=()=>{items.forEach(p=>addCart(p.n));toast(items.length+" ting er lagt i kurven")};
+  $("mk").onclick=()=>{
+    [...$("themes").children].forEach(c=>c.setAttribute("aria-pressed",false));
+    $("outfitList").innerHTML=[1,2,3].map(()=>{const x=combo();return outfitHTML(x.t,x.it)}).join("");
+    $("outfits").scrollIntoView();
+  };
+}
+function handleFile(f){
+  if(!f||!f.type.startsWith("image/"))return;
+  const r=new FileReader();
+  r.onload=()=>{$("dropText").innerHTML=`<img src="${r.result}" alt="Dit uploadede billede">`};
+  r.readAsDataURL(f);
+  scanResult();
+}
+$("file").onchange=e=>handleFile(e.target.files[0]);
+const drop=$("drop");
+["dragover","dragenter"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add("over")}));
+["dragleave","drop"].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove("over")}));
+drop.addEventListener("drop",e=>handleFile(e.dataTransfer.files[0]));
+
+Object.keys(CITIES).forEach(k=>{const o=document.createElement("option");o.textContent=k;$("dest").appendChild(o)});
+$("dest").onchange=()=>{dest=$("dest").value;renderCart()};
+renderCart(); renderForYou(); renderOutfit("Weekend"); renderTrend(); renderStyle();
+</script>
+</body>
+</html>
